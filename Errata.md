@@ -84,6 +84,17 @@ use the module-level function with a robot name
 ```
 Notebook fix [RVC3-python#35](https://github.com/petercorke/RVC3-python/pull/35).
 
+### page 275, Table 7.2 [Issue#24](https://github.com/petercorke/RVC3-python/issues/24)
+
+The entry for $\theta_j$ is incorrect, it should be "The angle between the $x_j$ and $x_{j+1}$ axes about the $z_j$ axis".
+
+In most textbooks using **standard** Denavit-Hartenberg notation (eg. Siciliano, other editions of RVC) the joints are numbered 1 to N, and the links from 0 to N – oddly joint $j$ rotates around $z_{j-1}$.  **Modified** Denavit-Hartenberg notation is perhaps more logical
+and has joint $j$ rotating around $z_{j}$.
+
+For the Python toolbox the joints are numbered 0 to N-1 (Python indexing) and the description of **standard** Denavit-Hartenberg notation differs from *all other reference sources* – joint $j$ rotates around $z_{j}$.  TBH this seemed like a good idea at the time but I think just adds confusion – and further exacerbated by the error in the table.
+
+Bottom line, avoid Denavit-Hartenberg parameters as much as you can and embrace ETS notation!  
+
 ## Chapter 11
 
 ### pages 422, 430, §11.1, §11.2
