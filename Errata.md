@@ -2,6 +2,11 @@ This page contains error and clarifications for the book.  To create errata plea
 
 ## Chapter 6
 
+### page 222, Fig 6.10
+
+There is an error in computing the confidence bounds (the pink regions), they are overestimated (more generous) in the figure. This has been fixed in RTB v1.4.5.  For 95% confidence interval `plot_error` mistakenly used the 2-D chi-squared radius, 2.448σ, rather than the correct 1-D 95% bound which is 1.960σ;
+
+
 ### page 225, (6.22) [Issue #15](https://github.com/petercorke/RVC3-python/issues/15)
 
 This is the insertion Jacobian for the SLAM case, not the landmark-only case as it should be.  For the landmark-only case the Jacobian is
