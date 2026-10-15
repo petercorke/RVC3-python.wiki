@@ -53,6 +53,15 @@ This is the insertion Jacobian for the SLAM case, not the landmark-only case as 
 
 For the SLAM case (6.22) applies using the definition of $\mathbf{G}_x$ from (6.27).
 
+<!-- 
+# needs checking
+
+### page 226, Fig 6.11
+
+The uncertainty ellipses drawn by `ekf.plot_map(ellipse=...)` were not the covariance of each landmark. The code took the 2×2 covariance for landmark i from the wrong place in the state covariance matrix, so only the first ellipse in Fig 6.11 was correct. In Fig 6.13 the first ellipses were the vehicle's covariance. The estimated landmark positions, the true path, and the numbers printed by ekf.landmark() are unaffected. Regenerated figures use each landmark's own covariance; the ellipses are generally of different size and orientation. The argument ellipse is now ellipse_style (the old name still works with a deprecation warning). Fixed in [PR to be linked].
+
+### page 226, Fig 6.13
+-->
 
 ### page 233 §6.5
 
