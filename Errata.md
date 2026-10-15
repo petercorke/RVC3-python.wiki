@@ -53,6 +53,17 @@ This is the insertion Jacobian for the SLAM case, not the landmark-only case as 
 
 For the SLAM case (6.22) applies using the definition of $\mathbf{G}_x$ from (6.27).
 
+
+### page 233 §6.5
+
+*Code change since publication.* Loading a pose graph with `PoseGraph` no longer prints the summary line (for example `"loaded g2o format file: 1941 vertices, 3995 edges"`), and `pg.optimize()` no longer prints the time and total cost of each iteration. These were printed regardless of the `verbose` option. They are now printed only if the graph is created with:
+
+```
+pg = PoseGraph("data/pg1.g2o", verbose=True)
+```
+
+The results are unchanged. Introduced in [PR #783](https://github.com/petercorke/robotics-toolbox-python/pull/783).
+
 ### page 238 [Issue #13](https://github.com/petercorke/RVC3-python/issues/13)
 
 Incorrect variable, the line
