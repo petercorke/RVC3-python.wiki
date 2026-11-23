@@ -134,6 +134,26 @@ For the Python toolbox the joints are numbered 0 to N-1 (Python indexing) and th
 
 Bottom line, avoid Denavit-Hartenberg parameters as much as you can and embrace ETS notation!  
 
+## Chapter 10
+
+### page 396 §10.2.6
+
+*Code change since publication.*  The function `name2color` no longer does wild card lookup, that functionality now lives in the 
+function `color_names`.
+
+Replace
+```
+>>> name2color(".*coral.*")
+```
+
+with
+
+```
+>>> color_names(".*coral.*")
+```
+
+With no arguments it returns a list of all colors in the database.
+
 ## Chapter 11
 
 ### pages 422, 430, §11.1, §11.2
