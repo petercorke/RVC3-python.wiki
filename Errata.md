@@ -227,6 +227,17 @@ Notebook fix [RVC3-python#35](https://github.com/petercorke/RVC3-python/pull/35)
 
 ## Chapter 14
 
+### page 633, §14.4.2.8
+
+*Code change since publication.* `PointCloud()` no longer accepts a depth image, that is now handled by a pseudo-constructor `DepthImage` and accepts a `Image` object not a Numpy array.  The printed construction
+```
+>>> pcd = PointCloud(Z, image=rocks_l, camera=cam, depth_trunc=1.9)
+```
+is now
+```
+>>> pcd = PointCloud.DepthImage(Image(Z), cam, rgb=rocks_l, depth_trunc=1.9)
+```
+
 ### page 648, §14.8.2
 
 *Code change since publication.* `Image.paste()` no longer modifies the image in place, it returns a new image.  The printed calls
