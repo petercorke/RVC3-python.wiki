@@ -1,6 +1,6 @@
 This page contains errors and clarifications for the book.  To report an erratum please post an Issue on GitHub and use the errata template.
 
-**Jump to:** [Chapter 2](#chapter-2) · [Chapter 5](#chapter-5) · [Chapter 6](#chapter-6) · [Chapter 7](#chapter-7) · [Chapter 11](#chapter-11) · [Chapter 12](#chapter-12) · [Chapter 13](#chapter-13) · [Chapter 14](#chapter-14) · [Chapter 15](#chapter-15) · [Appendix B](#appendix-b) · [Appendix C](#appendix-c)
+**Jump to:** [Chapter 2](#chapter-2) · [Chapter 5](#chapter-5) · [Chapter 6](#chapter-6) · [Chapter 7](#chapter-7) · [Chapter 10](#chapter-10) · [Chapter 11](#chapter-11) . [Chapter 12](#chapter-12) · [Chapter 13](#chapter-13) · [Chapter 14](#chapter-14) · [Chapter 15](#chapter-15) · [Appendix B](#appendix-b) · [Appendix C](#appendix-c)
 
 Most entries are errors in the book itself.  Entries marked *Code change since publication* are not mistakes: the book's code was correct when it was written, but the Toolboxes it depends on (or NumPy) have since changed, so the printed code needs a small edit to run today.  The code in the [notebooks](https://github.com/petercorke/RVC3-python) already has these edits.  Printed code that still runs, perhaps with a `DeprecationWarning`, is not listed.
 
@@ -153,6 +153,11 @@ with
 ```
 
 With no arguments it returns a list of all colors in the database.
+
+### pages 398-9 §10.2.7
+
+The images returned by `flowers.colorspace("HSV")` and `flowers.colorspace("L*a*b*")` now have `float32` pixel type, instead of `uint8`.
+The latter cannot represent the full dynamic range of the coordinates, hue spans 0 to 359 degrees, a* and b* span -100 to +100.
 
 ## Chapter 11
 
